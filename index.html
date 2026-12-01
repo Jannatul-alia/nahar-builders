@@ -168,7 +168,91 @@
 
   </div>
 </section>
+<!-- added contact section -->
+ <section class="ct-section" id="contact">
+  <div class="ct-wrap">
 
+    <!-- Left panel: contact details -->
+    <aside class="ct-info">
+      <h2 class="ct-heading">Let's talk about your project</h2>
+      <p class="ct-intro">
+        Tell us what you plan to build. Our team will review your request and get back to you within one working day.
+      </p>
+
+      <ul class="ct-list">
+        <li>
+          <span class="ct-label">Office</span>
+          <span class="ct-value">Your street address, Chattogram, Bangladesh</span>
+        </li>
+        <li>
+          <span class="ct-label">Phone</span>
+          <a class="ct-value" href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a>
+        </li>
+        <li>
+          <span class="ct-label">Email</span>
+          <a class="ct-value" href="mailto:info@yourdomain.com">info@yourdomain.com</a>
+        </li>
+        <li>
+          <span class="ct-label">Working hours</span>
+          <span class="ct-value">Saturday to Thursday, 9:00 AM to 6:00 PM</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Right panel: contact form -->
+    <div class="ct-form-box">
+      <form class="ct-form" id="contactForm" novalidate>
+
+        <div class="ct-row">
+          <div class="ct-field">
+            <label for="ctName">Full name</label>
+            <input type="text" id="ctName" name="name" placeholder="Your name" required>
+            <small class="ct-error"></small>
+          </div>
+
+          <div class="ct-field">
+            <label for="ctPhone">Phone number</label>
+            <input type="tel" id="ctPhone" name="phone" placeholder="01XXXXXXXXX" required>
+            <small class="ct-error"></small>
+          </div>
+        </div>
+
+        <div class="ct-field">
+          <label for="ctEmail">Email address</label>
+          <input type="email" id="ctEmail" name="email" placeholder="you@example.com" required>
+          <small class="ct-error"></small>
+        </div>
+
+        <div class="ct-field">
+          <label for="ctType">Project type</label>
+          <select id="ctType" name="type" required>
+            <option value="">Select a project type</option>
+            <option>Residential building</option>
+            <option>Commercial building</option>
+            <option>Healthcare or institutional</option>
+            <option>Other</option>
+          </select>
+          <small class="ct-error"></small>
+        </div>
+
+        <div class="ct-field">
+          <label for="ctMessage">Message</label>
+          <textarea id="ctMessage" name="message" rows="5" placeholder="Describe your plot, size and timeline" required></textarea>
+          <small class="ct-error"></small>
+        </div>
+
+        <button type="submit" class="ct-btn">
+          <span class="ct-btn-text">Send message</span>
+          <span class="ct-btn-arrow">&rarr;</span>
+        </button>
+
+        <!-- Success or failure message appears here -->
+        <p class="ct-status" id="ctStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+  </div>
+</section>
     <script src="main.js"></script>
 </body>
 </html>

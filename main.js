@@ -80,3 +80,94 @@ dropdowns.forEach((dropdown) => {
     });
   }
 })();
+
+// contact section
+(() => {
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('ctStatus');
+  if (!form) return;
+
+  // Show or clear an error under a field
+  function setError(input, message) {
+    const field = input.closest('.ct-field');
+    field.classList.toggle('has-error', Boolean(message));
+    field.querySelector('.ct-error').textContent = message || '';
+  }
+
+  // Validate one field and return true if it is valid
+  function validate(input) {
+    const value = input.value.trim();
+
+    if (!value) {
+      setError(input, 'This field is required.');
+      return false;
+    }
+    if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      setError(input, 'Enter a valid email address.');
+      return false;
+    }
+    if (input.type === 'tel' && !/^[+]?[0-9\s-]{8,15}$/.test(value)) {
+      setError(input, 'Enter a valid phone number.');
+      return false;
+    }
+    if (input.tagName === 'TEXTAREA' && value.length < 10) {
+      setError(input, 'Please write at least 10 characters.');
+      return false;
+    }
+
+    setError(input, '');
+    return true;
+  }
+
+  const fields = form.querySelectorAll('input, select, textarea');
+
+  // Validate when the user leaves a field, and clear the error while typing
+  fields.forEach((input) => {
+    input.addEventListener('blur', () => validate(input));
+    input.addEventListener('input', () => {
+      if (input.closest('.ct-field').classList.contains('has-error')) validate(input);
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.className = 'ct-status';
+
+    // Check every field and focus the first invalid one
+    let firstInvalid = null;
+    fields.forEach((input) => {
+      if (!validate(input) && !firstInvalid) firstInvalid = input;
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const btn = form.querySelector('.ct-btn');
+    const btnText = btn.querySelector('.ct-btn-text');
+    btn.disabled = true;
+    btnText.textContent = 'Sending...';
+
+    try {
+      // Replace this URL with your own form endpoint (Formspree, PHP file, etc.)
+      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+
+      if (!response.ok) throw new Error('Request failed');
+
+      form.reset();
+      statusEl.textContent = 'Thank you. Your message has been sent. We will contact you soon.';
+      statusEl.classList.add('is-success');
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong. Please try again or call us directly.';
+      statusEl.classList.add('is-fail');
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Send message';
+    }
+  });
+})();

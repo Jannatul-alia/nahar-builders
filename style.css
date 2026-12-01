@@ -415,6 +415,193 @@ html { scroll-behavior: smooth; }
   object-fit: cover;
   display: block;
 }
+/* styles contact section */
+.ct-section {
+  background: #f4f1ea;
+  padding: 90px 24px;
+}
+
+.ct-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .15);
+}
+
+/* ---------- Left info panel ---------- */
+.ct-info {
+  padding: 54px 44px;
+  background: #1c2228;
+  color: #fff;
+  border-bottom: 4px solid #8b6f4e;
+}
+
+.ct-heading {
+  margin: 0 0 18px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.12;
+}
+
+.ct-intro {
+  margin: 0 0 36px;
+  font-family: "Jost", sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, .72);
+}
+
+.ct-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.ct-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 2px solid #8b6f4e;   /* gold marker beside each item */
+}
+
+.ct-label {
+  font-family: "Jost", sans-serif;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #c9a77c;
+}
+
+.ct-value {
+  font-family: "Jost", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #fff;
+  text-decoration: none;
+  overflow-wrap: anywhere;          /* prevents long emails from overflowing */
+}
+a.ct-value:hover { color: #c9a77c; }
+
+/* ---------- Right form panel ---------- */
+.ct-form-box {
+  padding: 54px 44px;
+  background: #fff;
+}
+
+.ct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.ct-field label {
+  margin-bottom: 8px;
+  font-family: "Jost", sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  color: #1c2228;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d6d2c8;
+  border-radius: 0;
+  background: #faf8f4;
+  font-family: "Jost", sans-serif;
+  font-size: 1rem;
+  color: #1c2228;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.ct-field textarea { resize: vertical; min-height: 120px; }
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  outline: none;
+  border-color: #8b6f4e;
+  box-shadow: 0 0 0 3px rgba(139, 111, 78, .2);
+}
+
+/* Error state (class added by JS) */
+.ct-field.has-error input,
+.ct-field.has-error select,
+.ct-field.has-error textarea { border-color: #b3382c; }
+
+.ct-error {
+  min-height: 0;
+  margin-top: 6px;
+  font-family: "Jost", sans-serif;
+  font-size: .8rem;
+  color: #b3382c;
+}
+
+/* ---------- Submit button ---------- */
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border: 0;
+  background: #8b6f4e;
+  color: #fff;
+  font-family: "Jost", sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s ease;
+}
+.ct-btn:hover { background: #6f563a; }
+.ct-btn-arrow { transition: transform .3s ease; }
+.ct-btn:hover .ct-btn-arrow { transform: translateX(6px); }
+.ct-btn:focus-visible { outline: 3px solid #c9a77c; outline-offset: 3px; }
+.ct-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ---------- Status message ---------- */
+.ct-status {
+  margin: 18px 0 0;
+  font-family: "Jost", sans-serif;
+  font-size: .95rem;
+}
+.ct-status.is-success { color: #2e7d4f; }
+.ct-status.is-fail    { color: #b3382c; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 992px) {
+  .ct-info,
+  .ct-form-box { padding: 40px 30px; }
+}
+
+/* ---------- Mobile: panels stacked ---------- */
+@media (max-width: 768px) {
+  .ct-section { padding: 60px 20px; }
+  .ct-wrap { grid-template-columns: 1fr; }
+  .ct-info { border-bottom: 0; border-top: 4px solid #8b6f4e; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 520px) {
+  .ct-row { grid-template-columns: 1fr; gap: 0; }
+  .ct-info,
+  .ct-form-box { padding: 32px 20px; }
+  .ct-btn { width: 100%; justify-content: center; }
+}
 
 /* ---------- Tablet ---------- */
 @media (max-width: 992px) {
