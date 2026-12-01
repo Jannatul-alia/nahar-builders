@@ -171,3 +171,73 @@ dropdowns.forEach((dropdown) => {
     }
   });
 })();
+// footer section
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ===== 1. Auto-update copyright year =====
+  const yearEl = document.getElementById('nbYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // ===== 2. Back to top button =====
+  const topBtn = document.getElementById('nbTopBtn');
+
+  if (topBtn) {
+    // Show the button after scrolling down 300px
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        topBtn.classList.add('show');
+      } else {
+        topBtn.classList.remove('show');
+      }
+    });
+
+    // Scroll smoothly to the top on click
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ===== 3. Smooth scroll for all #anchor links (nav + footer) =====
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+
+      // Ignore empty "#" links (like social icons)
+      if (targetId === '#') {
+        e.preventDefault();
+        return;
+      }
+
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== 4. Highlight active nav link while scrolling =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+
+    sections.forEach(section => {
+      // 120px offset for the fixed header
+      if (window.scrollY >= section.offsetTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+});
